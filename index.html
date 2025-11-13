@@ -5,102 +5,220 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tabela Hash Encadeada - Projeto</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f5f5f5;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #ffffff;
         }
+        
         h1 {
-            color: #333;
+            color: #ffffff;
             text-align: center;
-        }
-        .container {
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
+            font-size: 2.5em;
+            margin-bottom: 30px;
             font-weight: bold;
         }
+        
+        h2 {
+            color: #ffffff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #ffffff;
+            padding-bottom: 10px;
+        }
+        
+        .container {
+            background-color: #1a1a1a;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            margin-bottom: 25px;
+            border: 2px solid #ffffff;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 1.1em;
+        }
+        
         input {
             width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            padding: 12px;
+            border: 2px solid #ffffff;
+            border-radius: 6px;
             box-sizing: border-box;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background-color: #2a2a2a;
+            color: #ffffff;
         }
+        
+        input:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
+            background-color: #333333;
+        }
+        
+        input::placeholder {
+            color: #888888;
+        }
+        
         button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            color: #000000;
+            padding: 12px 24px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             margin-right: 10px;
             margin-bottom: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
+        
         button:hover {
-            background-color: #45a049;
+            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            color: #000000;
         }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.success {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            color: #000000;
+            box-shadow: 0 4px 8px rgba(0, 255, 136, 0.4);
+        }
+        
+        button.success:hover {
+            background: linear-gradient(135deg, #00ffaa 0%, #00ff88 100%);
+            box-shadow: 0 6px 12px rgba(0, 255, 136, 0.5);
+        }
+        
         button.danger {
-            background-color: #f44336;
+            background: linear-gradient(135deg, #ff3366 0%, #ff0044 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 8px rgba(255, 51, 102, 0.4);
         }
+        
         button.danger:hover {
-            background-color: #da190b;
+            background: linear-gradient(135deg, #ff5588 0%, #ff3366 100%);
+            box-shadow: 0 6px 12px rgba(255, 51, 102, 0.5);
         }
+        
         button.info {
-            background-color: #2196F3;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+            color: #000000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
+        
         button.info:hover {
-            background-color: #0b7dda;
+            background: linear-gradient(135deg, #f0f0f0 0%, #ffffff 100%);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
         }
+        
         #output {
-            background-color: #f9f9f9;
-            padding: 15px;
-            border-radius: 4px;
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
             margin-top: 20px;
             white-space: pre-wrap;
-            font-family: monospace;
-            border: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #ffffff;
+            font-size: 1em;
+            line-height: 1.6;
+            color: #ffffff;
+            max-height: 400px;
+            overflow-y: auto;
         }
+        
+        #output::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        #output::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        
+        #output::-webkit-scrollbar-thumb {
+            background: #ffffff;
+            border-radius: 5px;
+        }
+        
         .tabela-hash {
             margin-top: 20px;
         }
-        .tabela-hash h3 {
-            margin-bottom: 10px;
+        
+        .tabela-hash h2 {
+            color: #ffffff;
         }
+        
         .slot {
-            margin-bottom: 10px;
-            padding: 10px;
-            background-color: #e8f5e9;
-            border-left: 4px solid #4CAF50;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #1a2a3a 0%, #2a3a4a 100%);
+            border-left: 5px solid #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
         }
+        
         .slot.vazio {
-            background-color: #f5f5f5;
-            border-left-color: #ccc;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-left-color: #666666;
+            color: #888888;
         }
+        
+        .slot strong {
+            color: #ffffff;
+            font-size: 1.1em;
+        }
+        
         .lista-item {
             display: inline-block;
             margin-right: 10px;
-            padding: 5px 10px;
-            background-color: #fff;
-            border: 1px solid #4CAF50;
-            border-radius: 4px;
+            padding: 10px 15px;
+            background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+            border: 2px solid #00ff88;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.3);
+            font-weight: 600;
+            color: #000000;
         }
+        
         .seta {
             display: inline-block;
-            margin: 0 5px;
-            color: #4CAF50;
+            margin: 0 8px;
+            color: #00ff88;
             font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* Estilos para mensagens de sucesso/erro no output */
+        #output::before {
+            content: '';
         }
     </style>
 </head>
@@ -125,12 +243,12 @@
             <input type="number" id="idade" placeholder="Ex: 20">
         </div>
         
-        <button onclick="inserirAluno()">Inserir Aluno</button>
-        <button onclick="buscarAluno()" class="info">Buscar Aluno</button>
-        <button onclick="removerAluno()" class="danger">Remover Aluno</button>
-        <button onclick="exibirTabela()" class="info">Exibir Tabela Hash</button>
-        <button onclick="listarTodos()" class="info">Listar Todos</button>
-        <button onclick="limparTabela()" class="danger">Limpar Tabela</button>
+        <button onclick="inserirAluno()" class="success">✅ Inserir Aluno</button>
+        <button onclick="buscarAluno()" class="info">🔍 Buscar Aluno</button>
+        <button onclick="removerAluno()" class="danger">🗑️ Remover Aluno</button>
+        <button onclick="exibirTabela()" class="info">📊 Exibir Tabela Hash</button>
+        <button onclick="listarTodos()" class="info">📋 Listar Todos</button>
+        <button onclick="limparTabela()" class="danger">⚠️ Limpar Tabela</button>
     </div>
     
     <div class="container">
@@ -148,13 +266,38 @@
         // Cria uma instância global da tabela hash
         const tabela = new TabelaHash();
         
-        function log(mensagem) {
+        function log(mensagem, tipo = 'info') {
             const output = document.getElementById('output');
-            output.textContent += mensagem + '\n';
+            const linha = document.createElement('div');
+            linha.style.marginBottom = '5px';
+            
+            if (tipo === 'success') {
+                linha.style.color = '#00ff88';
+                linha.style.fontWeight = 'bold';
+                linha.textContent = '✅ ' + mensagem;
+            } else if (tipo === 'error') {
+                linha.style.color = '#ff3366';
+                linha.style.fontWeight = 'bold';
+                linha.textContent = '❌ ' + mensagem;
+            } else if (tipo === 'warning') {
+                linha.style.color = '#ffaa00';
+                linha.style.fontWeight = 'bold';
+                linha.textContent = '⚠️ ' + mensagem;
+            } else if (mensagem.includes('Endereço') || mensagem.includes('Índice')) {
+                linha.style.color = '#ffffff';
+                linha.style.fontWeight = 'bold';
+                linha.textContent = '📍 ' + mensagem;
+            } else {
+                linha.style.color = '#ffffff';
+                linha.textContent = mensagem;
+            }
+            
+            output.appendChild(linha);
+            output.scrollTop = output.scrollHeight;
         }
         
         function limparOutput() {
-            document.getElementById('output').textContent = '';
+            document.getElementById('output').innerHTML = '';
         }
         
         function inserirAluno() {
@@ -164,22 +307,25 @@
             const idade = parseInt(document.getElementById('idade').value);
             
             if (!matricula || !nome || !idade) {
-                log('Erro: Preencha todos os campos!');
+                log('Preencha todos os campos!', 'error');
                 return;
             }
             
             try {
+                const endereco = tabela.hash(matricula);
+                log(`📍 Endereço calculado: h(${matricula}) = ${matricula} mod 11 = ${endereco}`, 'info');
+                
                 const resultado = tabela.inserir(matricula, nome, idade);
                 if (resultado) {
-                    log(`Aluno inserido com sucesso!`);
+                    log(`Aluno inserido com sucesso!`, 'success');
                     log(`Matrícula: ${matricula}, Nome: ${nome}, Idade: ${idade}`);
-                    log(`Índice na tabela: ${tabela.hash(matricula)}`);
+                    log(`Índice na tabela: [${endereco}]`);
                 } else {
-                    log(`Erro: Matrícula ${matricula} já existe na tabela!`);
+                    log(`Matrícula ${matricula} já existe na tabela!`, 'error');
                 }
                 exibirTabelaVisual();
             } catch (error) {
-                log(`Erro: ${error.message}`);
+                log(`${error.message}`, 'error');
             }
         }
         
@@ -188,23 +334,26 @@
             const matricula = parseInt(document.getElementById('matricula').value);
             
             if (!matricula) {
-                log('Erro: Informe a matrícula!');
+                log('Informe a matrícula!', 'error');
                 return;
             }
             
             try {
+                const endereco = tabela.hash(matricula);
+                log(`📍 Endereço calculado: h(${matricula}) = ${matricula} mod 11 = ${endereco}`, 'info');
+                
                 const aluno = tabela.buscar(matricula);
                 if (aluno) {
-                    log(`Aluno encontrado:`);
+                    log(`Aluno encontrado!`, 'success');
                     log(`Matrícula: ${aluno.matricula}`);
                     log(`Nome: ${aluno.nome}`);
                     log(`Idade: ${aluno.idade}`);
-                    log(`Índice na tabela: ${tabela.hash(matricula)}`);
+                    log(`Índice na tabela: [${endereco}]`);
                 } else {
-                    log(`Aluno com matrícula ${matricula} não encontrado.`);
+                    log(`Aluno com matrícula ${matricula} não encontrado.`, 'warning');
                 }
             } catch (error) {
-                log(`Erro: ${error.message}`);
+                log(`${error.message}`, 'error');
             }
         }
         
@@ -213,44 +362,49 @@
             const matricula = parseInt(document.getElementById('matricula').value);
             
             if (!matricula) {
-                log('Erro: Informe a matrícula!');
+                log('Informe a matrícula!', 'error');
                 return;
             }
             
             try {
+                const endereco = tabela.hash(matricula);
+                log(`📍 Endereço calculado: h(${matricula}) = ${matricula} mod 11 = ${endereco}`, 'info');
+                
                 const resultado = tabela.remover(matricula);
                 if (resultado) {
-                    log(`Aluno com matrícula ${matricula} removido com sucesso!`);
+                    log(`Aluno com matrícula ${matricula} removido com sucesso!`, 'success');
                     exibirTabelaVisual();
                 } else {
-                    log(`Aluno com matrícula ${matricula} não encontrado.`);
+                    log(`Aluno com matrícula ${matricula} não encontrado.`, 'warning');
                 }
             } catch (error) {
-                log(`Erro: ${error.message}`);
+                log(`${error.message}`, 'error');
             }
         }
         
         function exibirTabela() {
             limparOutput();
-            log('=== TABELA HASH ===');
+            log('═══════════════════════════════════════', 'info');
+            log('        TABELA HASH COMPLETA', 'info');
+            log('═══════════════════════════════════════', 'info');
             for (let i = 0; i < tabela.M; i++) {
                 let resultado = `[${i}]: `;
                 let atual = tabela.tabela[i];
                 
                 if (atual === null) {
                     resultado += 'vazio';
+                    log(resultado, 'info');
                 } else {
                     let elementos = [];
                     while (atual !== null) {
                         elementos.push(`(${atual.matricula}, ${atual.nome}, ${atual.idade})`);
                         atual = atual.proximo;
                     }
-                    resultado += elementos.join(' -> ');
+                    resultado += elementos.join(' → ');
+                    log(resultado, 'success');
                 }
-                
-                log(resultado);
             }
-            log('==================');
+            log('═══════════════════════════════════════', 'info');
             exibirTabelaVisual();
         }
         
@@ -259,9 +413,10 @@
             const alunos = tabela.listarTodos();
             
             if (alunos.length === 0) {
-                log('Nenhum aluno cadastrado.');
+                log('Nenhum aluno cadastrado.', 'warning');
             } else {
-                log(`Total de alunos cadastrados: ${alunos.length}\n`);
+                log(`Total de alunos cadastrados: ${alunos.length}`, 'success');
+                log('');
                 alunos.forEach(aluno => {
                     log(`Matrícula: ${aluno.matricula}, Nome: ${aluno.nome}, Idade: ${aluno.idade}`);
                 });
@@ -274,7 +429,7 @@
                     tabela.tabela[i] = null;
                 }
                 limparOutput();
-                log('Tabela limpa com sucesso!');
+                log('Tabela limpa com sucesso!', 'success');
                 exibirTabelaVisual();
             }
         }

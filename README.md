@@ -39,11 +39,32 @@ O menu oferece as seguintes opções:
 - ✅ Mostra o cálculo do endereço pela função hash antes de cada operação (Inserir, Buscar, Remover)
 - ✅ Interface amigável com mensagens claras de sucesso/erro
 
-### No Navegador
+### No Navegador (Interface Web)
 
-1. Abra o arquivo `index.html` em um navegador web
-2. Use a interface para inserir, buscar e remover alunos
-3. Visualize a estrutura da tabela hash em tempo real
+Você tem duas opções para usar a interface web:
+
+#### Opção 1: Abrir diretamente (Mais Simples)
+```bash
+# No macOS/Linux:
+open index.html
+
+# Ou simplesmente navegue até a pasta e dê duplo clique no arquivo index.html
+```
+
+#### Opção 2: Usar servidor HTTP local (Recomendado)
+```bash
+# Usando o script criado:
+./servidor.sh
+
+# Ou manualmente com Python:
+python3 -m http.server 8000
+# Depois acesse: http://localhost:8000
+```
+
+Depois de abrir no navegador:
+1. Use a interface para inserir, buscar e remover alunos
+2. Visualize a estrutura da tabela hash em tempo real
+3. Veja o cálculo do endereço pela função hash em cada operação
 
 ### Exemplo Simples
 
