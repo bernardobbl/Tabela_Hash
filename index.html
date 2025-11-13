@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela Hash Encadeada - Projeto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button.danger {
+            background-color: #f44336;
+        }
+        button.danger:hover {
+            background-color: #da190b;
+        }
+        button.info {
+            background-color: #2196F3;
+        }
+        button.info:hover {
+            background-color: #0b7dda;
+        }
+        #output {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            border: 1px solid #ddd;
+        }
+        .tabela-hash {
+            margin-top: 20px;
+        }
+        .tabela-hash h3 {
+            margin-bottom: 10px;
+        }
+        .slot {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+        }
+        .slot.vazio {
+            background-color: #f5f5f5;
+            border-left-color: #ccc;
+        }
+        .lista-item {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 5px 10px;
+            background-color: #fff;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+        }
+        .seta {
+            display: inline-block;
+            margin: 0 5px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tabela Hash Encadeada - Sistema de Alunos</h1>
+    
+    <div class="container">
+        <h2>Operações</h2>
+        
+        <div class="form-group">
+            <label for="matricula">Matrícula (número inteiro):</label>
+            <input type="number" id="matricula" placeholder="Ex: 1001">
+        </div>
+        
+        <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" placeholder="Ex: João Silva">
+        </div>
+        
+        <div class="form-group">
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" placeholder="Ex: 20">
+        </div>
+        
+        <button onclick="inserirAluno()">Inserir Aluno</button>
+        <button onclick="buscarAluno()" class="info">Buscar Aluno</button>
+        <button onclick="removerAluno()" class="danger">Remover Aluno</button>
+        <button onclick="exibirTabela()" class="info">Exibir Tabela Hash</button>
+        <button onclick="listarTodos()" class="info">Listar Todos</button>
+        <button onclick="limparTabela()" class="danger">Limpar Tabela</button>
+    </div>
+    
+    <div class="container">
+        <h2>Saída</h2>
+        <div id="output"></div>
+    </div>
+    
+    <div class="container tabela-hash">
+        <h2>Visualização da Tabela Hash</h2>
+        <div id="tabelaVisual"></div>
+    </div>
+
+    <script src="TabelaHash.js"></script>
+    <script>
+        // Cria uma instância global da tabela hash
+        const tabela = new TabelaHash();
+        
+        function log(mensagem) {
+            const output = document.getElementById('output');
+            output.textContent += mensagem + '\n';
+        }
+        
+        function limparOutput() {
+            document.getElementById('output').textContent = '';
+        }
+        
+        function inserirAluno() {
+            limparOutput();
+            const matricula = parseInt(document.getElementById('matricula').value);
+            const nome = document.getElementById('nome').value;
+            const idade = parseInt(document.getElementById('idade').value);
+            
+            if (!matricula || !nome || !idade) {
+                log('Erro: Preencha todos os campos!');
+                return;
+            }
+            
+            try {
+                const resultado = tabela.inserir(matricula, nome, idade);
+                if (resultado) {
+                    log(`Aluno inserido com sucesso!`);
+                    log(`Matrícula: ${matricula}, Nome: ${nome}, Idade: ${idade}`);
+                    log(`Índice na tabela: ${tabela.hash(matricula)}`);
+                } else {
+                    log(`Erro: Matrícula ${matricula} já existe na tabela!`);
+                }
+                exibirTabelaVisual();
+            } catch (error) {
+                log(`Erro: ${error.message}`);
+            }
+        }
+        
+        function buscarAluno() {
+            limparOutput();
+            const matricula = parseInt(document.getElementById('matricula').value);
+            
+            if (!matricula) {
+                log('Erro: Informe a matrícula!');
+                return;
+            }
+            
+            try {
+                const aluno = tabela.buscar(matricula);
+                if (aluno) {
+                    log(`Aluno encontrado:`);
+                    log(`Matrícula: ${aluno.matricula}`);
+                    log(`Nome: ${aluno.nome}`);
+                    log(`Idade: ${aluno.idade}`);
+                    log(`Índice na tabela: ${tabela.hash(matricula)}`);
+                } else {
+                    log(`Aluno com matrícula ${matricula} não encontrado.`);
+                }
+            } catch (error) {
+                log(`Erro: ${error.message}`);
+            }
+        }
+        
+        function removerAluno() {
+            limparOutput();
+            const matricula = parseInt(document.getElementById('matricula').value);
+            
+            if (!matricula) {
+                log('Erro: Informe a matrícula!');
+                return;
+            }
+            
+            try {
+                const resultado = tabela.remover(matricula);
+                if (resultado) {
+                    log(`Aluno com matrícula ${matricula} removido com sucesso!`);
+                    exibirTabelaVisual();
+                } else {
+                    log(`Aluno com matrícula ${matricula} não encontrado.`);
+                }
+            } catch (error) {
+                log(`Erro: ${error.message}`);
+            }
+        }
+        
+        function exibirTabela() {
+            limparOutput();
+            log('=== TABELA HASH ===');
+            for (let i = 0; i < tabela.M; i++) {
+                let resultado = `[${i}]: `;
+                let atual = tabela.tabela[i];
+                
+                if (atual === null) {
+                    resultado += 'vazio';
+                } else {
+                    let elementos = [];
+                    while (atual !== null) {
+                        elementos.push(`(${atual.matricula}, ${atual.nome}, ${atual.idade})`);
+                        atual = atual.proximo;
+                    }
+                    resultado += elementos.join(' -> ');
+                }
+                
+                log(resultado);
+            }
+            log('==================');
+            exibirTabelaVisual();
+        }
+        
+        function listarTodos() {
+            limparOutput();
+            const alunos = tabela.listarTodos();
+            
+            if (alunos.length === 0) {
+                log('Nenhum aluno cadastrado.');
+            } else {
+                log(`Total de alunos cadastrados: ${alunos.length}\n`);
+                alunos.forEach(aluno => {
+                    log(`Matrícula: ${aluno.matricula}, Nome: ${aluno.nome}, Idade: ${aluno.idade}`);
+                });
+            }
+        }
+        
+        function limparTabela() {
+            if (confirm('Tem certeza que deseja limpar toda a tabela?')) {
+                for (let i = 0; i < tabela.M; i++) {
+                    tabela.tabela[i] = null;
+                }
+                limparOutput();
+                log('Tabela limpa com sucesso!');
+                exibirTabelaVisual();
+            }
+        }
+        
+        function exibirTabelaVisual() {
+            const container = document.getElementById('tabelaVisual');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < tabela.M; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'slot';
+                
+                let atual = tabela.tabela[i];
+                
+                if (atual === null) {
+                    slot.className += ' vazio';
+                    slot.innerHTML = `<strong>[${i}]</strong>: vazio`;
+                } else {
+                    let html = `<strong>[${i}]</strong>: `;
+                    let elementos = [];
+                    
+                    while (atual !== null) {
+                        elementos.push(`<span class="lista-item">Mat: ${atual.matricula}<br>${atual.nome}<br>Idade: ${atual.idade}</span>`);
+                        atual = atual.proximo;
+                    }
+                    
+                    html += elementos.join('<span class="seta">→</span>');
+                    slot.innerHTML = html;
+                }
+                
+                container.appendChild(slot);
+            }
+        }
+        
+        // Inicializa a visualização
+        exibirTabelaVisual();
+    </script>
+</body>
+</html>
+
